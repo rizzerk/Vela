@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/azure-sql-edge:latest
+    container_name: vela-sqlserver
+    hostname: vela-sqlserver
+    environment:
+      - ACCEPT_EULA=1
+      - MSSQL_SA_PASSWORD=AltheaGwapa67!
+      - MSSQL_PID=Developer
+      - MSSQL_USER=sa
+    ports:
+      - "1433:1433"
+    volumes:
+      - vela-sqlserver-data:/var/opt/mssql
+    networks:
+      - vela-network
+    restart: unless-stopped
+    cap_add:
+      - SYS_PTRACE
+    healthcheck:
+      test: /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P AltheaGwapa67! -Q "SELECT 1" || exit 1
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  vela-sqlserver-data:
+    driver: local
+    name: vela-sqlserver-data
+
+networks:
+  vela-network:
+    driver: bridge
+    name: vela-network

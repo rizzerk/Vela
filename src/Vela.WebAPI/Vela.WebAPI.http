@@ -1,0 +1,6 @@
+@Vela.WebAPI_HostAddress = http://localhost:5058
+
+GET {{Vela.WebAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
